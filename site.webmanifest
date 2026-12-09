@@ -1,0 +1,22 @@
+{
+  "name": "FYNEX Media",
+  "short_name": "FYNEX Media",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081b33",
+  "theme_color": "#081b33",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "description": "FYNEX Media \u2013 digital marketing agency in Hyderabad",
+  "lang": "en-IN"
+}
