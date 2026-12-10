@@ -683,7 +683,7 @@ const fmtDate = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { d
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const postCard = (p, base, featured) => `
   <article class="post-card glass reveal${featured ? " post-card--featured" : ""}" data-3d="${featured ? "zoom" : "flip"}">
-    <a href="${base}${p.slug}.html" class="post-card__cover cover-${p.cover}" aria-hidden="true" tabindex="-1"><span>${p.emoji}</span></a>
+    <a href="${base}${p.slug}.html" class="post-card__cover cover-${p.cover}${p.image ? " post-card__cover--img" : ""}" aria-hidden="true" tabindex="-1">${p.image ? `<img src="${base ? "" : "../"}${esc(p.image)}" alt="" width="1200" height="630" loading="lazy" />` : `<span>${p.emoji}</span>`}</a>
     <div class="post-card__body">
       <span class="post-cat">${esc(p.category)}</span>
       <h3><a href="${base}${p.slug}.html">${esc(p.title)}</a></h3>

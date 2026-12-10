@@ -9,7 +9,8 @@ window.BLOG_POSTS = [
     "date": "2026-12-10",
     "readTime": "5 min",
     "cover": "green",
-    "emoji": "💍"
+    "emoji": "💍",
+    "image": "assets/blog/convention-hall-marketing-hyderabad.jpg"
   },
   {
     "slug": "school-admissions-meta-google-ads",
@@ -19,7 +20,8 @@ window.BLOG_POSTS = [
     "date": "2026-11-18",
     "readTime": "6 min",
     "cover": "blue",
-    "emoji": "🎓"
+    "emoji": "🎓",
+    "image": "assets/blog/school-admissions-meta-google-ads.jpg"
   },
   {
     "slug": "google-business-profile-local-growth",
@@ -29,7 +31,8 @@ window.BLOG_POSTS = [
     "date": "2026-11-10",
     "readTime": "5 min",
     "cover": "green",
-    "emoji": "📍"
+    "emoji": "📍",
+    "image": "assets/blog/google-business-profile-local-growth.jpg"
   },
   {
     "slug": "reels-that-sell-hospitality",
@@ -39,7 +42,8 @@ window.BLOG_POSTS = [
     "date": "2026-11-02",
     "readTime": "5 min",
     "cover": "warm",
-    "emoji": "🎬"
+    "emoji": "🎬",
+    "image": "assets/blog/reels-that-sell-hospitality.jpg"
   },
   {
     "slug": "ad-budget-guide-by-industry",
@@ -49,6 +53,7 @@ window.BLOG_POSTS = [
     "date": "2026-10-25",
     "readTime": "4 min",
     "cover": "purple",
-    "emoji": "💰"
+    "emoji": "💰",
+    "image": "assets/blog/ad-budget-guide-by-industry.jpg"
   }
 ];
