@@ -57,3 +57,4 @@ uses the matching group keyword naturally once, and links to the matching page
 | Convention / banquet halls | blog/convention-hall-marketing-hyderabad.html |
 | Websites (website development company in Hyderabad) | blog/small-business-website-hyderabad.html |
 | Hospitals / clinics (digital marketing for hospitals in Hyderabad) | blog/clinic-marketing-hyderabad-nmc-guidelines.html |
+| Branding (branding agency in Hyderabad) | blog/branding-small-business-hyderabad.html |

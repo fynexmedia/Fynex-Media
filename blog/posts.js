@@ -2,6 +2,17 @@
    `python3 tools/blog.py add post.json`, don't edit by hand. Newest first. */
 window.BLOG_POSTS = [
   {
+    "slug": "branding-small-business-hyderabad",
+    "title": "Branding for Small Business in Hyderabad: A Simple Guide",
+    "excerpt": "Your brand is more than a logo. Here is a simple, practical checklist to make your Hyderabad business look and sound consistent everywhere customers find you.",
+    "category": "Branding",
+    "date": "2026-12-18",
+    "readTime": "6 min",
+    "cover": "mix",
+    "emoji": "🎨",
+    "image": "assets/blog/branding-small-business-hyderabad.jpg"
+  },
+  {
     "slug": "clinic-marketing-hyderabad-nmc-guidelines",
     "title": "Digital Marketing for Clinics in Hyderabad: NMC-Safe Guide",
     "excerpt": "The NMC tightened the rules on how doctors and hospitals can promote themselves in October 2026. Here is how clinics in Hyderabad can still get found and trusted online, the compliant way.",
