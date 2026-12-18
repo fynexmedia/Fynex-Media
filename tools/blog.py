@@ -30,6 +30,7 @@ post.json fields:
 The JSON is also saved to tools/posts/<slug>.json so pages can be rebuilt if the
 layout changes.
 """
+import hashlib
 import html
 import json
 import re
@@ -218,9 +219,19 @@ def _write_index(posts):
           "window.BLOG_POSTS = " + json.dumps(entries, ensure_ascii=False, indent=2) + ";\n")
     (BLOG / "posts.js").write_text(js, encoding="utf-8")
 
+    # cache-busting: browsers may keep an old posts.js (the old host cached JS for a month),
+    # so every page references posts.js?v=<content hash>, which changes whenever the list does
+    ver = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
+    for f in BLOG.glob("*.html"):
+        t = f.read_text(encoding="utf-8")
+        t2 = re.sub(r'src="posts\.js(\?v=[^"]*)?"', f'src="posts.js?v={ver}"', t)
+        if t2 != t:
+            f.write_text(t2, encoding="utf-8")
+
     # crawlable list inside <noscript> on blog.html
     bh = ROOT / "blog.html"
     s = bh.read_text(encoding="utf-8")
+    s = re.sub(r'src="blog/posts\.js(\?v=[^"]*)?"', f'src="blog/posts.js?v={ver}"', s)
     items = "".join(f'<li><a href="blog/{p["slug"]}.html">{html.escape(p["title"])}</a></li>' for p in entries)
     s = re.sub(r"<noscript><ul>.*?</ul></noscript>", f"<noscript><ul>{items}</ul></noscript>", s, flags=re.S)
     bh.write_text(s, encoding="utf-8")
