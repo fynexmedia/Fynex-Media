@@ -50,7 +50,7 @@ def _shell():
     src = (ROOT / "blog.html").read_text(encoding="utf-8")
     head_links = src[src.index('<link rel="icon"'):src.index('<script type="application/ld+json">')]
     body_top = src[src.index("<body>") + len("<body>"):src.index("</header>") + len("</header>")]
-    footer = src[src.index('<footer class="footer">'):src.index('<script src="blog/posts.js"')]
+    footer = src[src.index('<footer class="footer">'):src.index('<script src="blog/posts.js')]
 
     def fix(part):
         # make relative links work from /blog/
