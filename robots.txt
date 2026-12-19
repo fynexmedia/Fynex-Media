@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /tools/
+Disallow: /crm/
 Disallow: /assets/portfolio/update_portfolio.py
 
 Sitemap: https://www.fynexmedia.in/sitemap.xml
