@@ -59,3 +59,4 @@ uses the matching group keyword naturally once, and links to the matching page
 | Hospitals / clinics (digital marketing for hospitals in Hyderabad) | blog/clinic-marketing-hyderabad-nmc-guidelines.html |
 | Branding (branding agency in Hyderabad) | blog/branding-small-business-hyderabad.html |
 | Restaurants (restaurant marketing agency Hyderabad) | blog/restaurant-marketing-hyderabad-festive-season.html |
+| Social media (social media marketing agency in Hyderabad) | blog/social-media-marketing-small-business-hyderabad.html |
