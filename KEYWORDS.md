@@ -62,3 +62,4 @@ uses the matching group keyword naturally once, and links to the matching page
 | Social media (social media marketing agency in Hyderabad) | blog/social-media-marketing-small-business-hyderabad.html |
 | Spas & salons (spa and salon marketing Hyderabad) | blog/spa-salon-marketing-hyderabad.html |
 | Video / reels (reels shoot in Hyderabad) | blog/reels-shoot-hyderabad-business.html |
+| Colleges (digital marketing for colleges Hyderabad) | blog/college-admission-marketing-hyderabad.html |
