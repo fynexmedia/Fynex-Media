@@ -2,6 +2,17 @@
    `python3 tools/blog.py add post.json`, don't edit by hand. Newest first. */
 window.BLOG_POSTS = [
   {
+    "slug": "hotel-marketing-hyderabad-direct-bookings",
+    "title": "Hotel Marketing in Hyderabad: Get More Direct Bookings",
+    "excerpt": "Paying commission on every room? Here is a simple 5-step plan to help Hyderabad hotels get more guests booking directly, before the festive and wedding season peaks.",
+    "category": "Websites",
+    "date": "2026-12-25",
+    "readTime": "6 min",
+    "cover": "mix",
+    "emoji": "🏨",
+    "image": "assets/blog/hotel-marketing-hyderabad-direct-bookings.jpg"
+  },
+  {
     "slug": "google-ads-local-business-hyderabad",
     "title": "Google Ads for Local Business in Hyderabad: A Simple Guide",
     "excerpt": "How neighbourhood businesses in Hyderabad can use Google search, Maps and call ads to reach people who are ready to buy, without wasting budget.",
