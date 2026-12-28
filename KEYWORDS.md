@@ -67,3 +67,4 @@ uses the matching group keyword naturally once, and links to the matching page
 | Hotels (hotel marketing agency Hyderabad) | blog/hotel-marketing-hyderabad-direct-bookings.html |
 | Pricing (digital marketing packages in Hyderabad) | blog/digital-marketing-packages-hyderabad.html |
 | Ads (Meta ads agency Hyderabad) | blog/meta-ads-business-hyderabad.html |
+| Local SEO (SEO services in Hyderabad) | blog/seo-small-business-hyderabad.html |

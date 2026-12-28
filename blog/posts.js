@@ -2,6 +2,17 @@
    `python3 tools/blog.py add post.json`, don't edit by hand. Newest first. */
 window.BLOG_POSTS = [
   {
+    "slug": "seo-small-business-hyderabad",
+    "title": "SEO for Small Business in Hyderabad: A Beginner's Guide",
+    "excerpt": "Want customers to find you on Google without paying for every click? Here is a step-by-step SEO plan written for Hyderabad business owners.",
+    "category": "Local SEO",
+    "date": "2026-12-28",
+    "readTime": "6 min",
+    "cover": "purple",
+    "emoji": "🔍",
+    "image": "assets/blog/seo-small-business-hyderabad.jpg"
+  },
+  {
     "slug": "meta-ads-business-hyderabad",
     "title": "Meta Ads for Business in Hyderabad: A Practical Guide",
     "excerpt": "How Hyderabad businesses can use Facebook and Instagram ads to get WhatsApp chats and leads, with a simple plan for Sankranti and January.",
