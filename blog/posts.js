@@ -13,6 +13,17 @@ window.BLOG_POSTS = [
     "image": "assets/blog/instagram-marketing-business-hyderabad.jpg"
   },
   {
+    "slug": "meta-ads-vs-google-ads",
+    "title": "Meta Ads vs Google Ads: Which Should Your Business Start With?",
+    "excerpt": "Google catches demand, Meta creates it. A simple guide to which platform suits your industry and how to split your ad budget between them.",
+    "category": "Performance Ads",
+    "date": "2026-12-30",
+    "readTime": "4 min",
+    "cover": "purple",
+    "emoji": "🎯",
+    "image": "assets/blog/meta-ads-vs-google-ads.jpg"
+  },
+  {
     "slug": "seo-small-business-hyderabad",
     "title": "SEO for Small Business in Hyderabad: A Beginner's Guide",
     "excerpt": "Want customers to find you on Google without paying for every click? Here is a step-by-step SEO plan written for Hyderabad business owners.",
