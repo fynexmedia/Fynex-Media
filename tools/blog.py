@@ -200,7 +200,7 @@ def render(p):
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 
 <script src="posts.js" defer></script>
-<script src="../script.js?v=x11" defer></script>
+<script src="../script.js?v=x14" defer></script>
 </body>
 </html>
 """

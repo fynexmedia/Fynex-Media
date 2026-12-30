@@ -4,3 +4,31 @@
 .article-cover--img img{width:100%;height:100%;object-fit:cover;display:block}
 .post-card__cover--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;transition:transform .8s var(--ease)}
 .post-card:hover .post-card__cover--img img{transform:scale(1.05)}
+
+/* Footer: Directions button (Google Maps) */
+.fa-btn--map { background: #4285f4; }
+
+/* Enquiry pop-up (opens 2 seconds after the site loads) */
+.lead-open{overflow:hidden}
+.lead-pop{position:fixed;inset:0;margin:auto;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:30px 28px 24px;border:1px solid rgba(0,212,255,.3);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-lg)}
+.lead-pop::backdrop{background:rgba(4,14,28,.78)}
+.lead-pop[open]{animation:leadPop .35s var(--ease)}
+@keyframes leadPop{from{opacity:0;transform:translateY(18px)}}
+.lead-pop h2{font-size:1.4rem;padding-right:40px;outline:none}
+.lead-pop__intro{margin:8px 0 18px;color:var(--muted);font-size:.95rem}
+.lead-pop__close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:var(--text);cursor:pointer}
+.lead-pop__close:hover{background:rgba(255,255,255,.16)}
+.lead-pop__form{display:grid;gap:12px}
+.lead-pop__form[hidden],.lead-pop__done[hidden]{display:none}
+.lead-pop .field{gap:2px}
+.lead-pop .field input,.lead-pop .field select{font-size:16px;padding-top:9px;padding-bottom:9px}
+.lead-pop .field input:focus,.lead-pop .field select:focus{border-bottom-color:var(--blue-2) !important}
+.lead-pop .field.invalid input,.lead-pop .field.invalid select{border-bottom-color:#ff7a7f !important}
+.lead-pop select option{background:#0f1419;color:var(--text)}
+.lead-pop .error{min-height:0}
+.lead-pop .btn--wa{background:#25d366;color:#06281a;white-space:normal}
+.lead-pop__note{font-size:.8rem;line-height:1.5;color:var(--muted);text-align:center}
+.lead-pop__note a{text-decoration:underline}
+.lead-pop__done{display:grid;gap:18px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.lead-pop[open]{animation:none}}
+.lead-pop .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300d4ff' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 4px center !important;background-size:18px !important}

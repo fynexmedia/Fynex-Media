@@ -550,10 +550,23 @@ $$(".link-more[data-service]").forEach((a) =>
         console.warn("Contact form:", err && err.message);
         status.classList.add("err");
         const why = String((err && err.message) || "");
-        status.textContent = /activat/i.test(why)
+        if (/activat/i.test(why)) {
           // First-ever enquiry: FormSubmit is waiting for the inbox owner to click "Activate Form"
-          ? `This form is almost ready: an "Activate Form" email has been sent to ${CONFIG.formEmail}. Click Activate in that email, then submit again.`
-          : "Sorry, your message could not be sent just now. Please check your internet connection and press Submit again.";
+          console.warn(`Activate the form from the email FormSubmit sent to ${CONFIG.formEmail}.`);
+        }
+        // Never lose the enquiry: offer WhatsApp with everything already filled in.
+        const text =
+          `New enquiry from the website\n\n` +
+          `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\n` +
+          `Company: ${data.company || "-"}\nService: ${data.service}\n\nMessage: ${data.message}`;
+        const link = document.createElement("a");
+        link.href = waLink(text);
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.style.cssText = "color:#25d366;font-weight:600;text-decoration:underline";
+        link.textContent = "Send it on WhatsApp instead";
+        status.textContent = "Sorry, we couldn't send your message right now. ";
+        status.append(link, ` or email us at ${CONFIG.formEmail}.`);
       } finally {
         btn.disabled = false;
         btn.innerHTML = 'Submit <span aria-hidden="true">→</span>';
@@ -571,6 +584,140 @@ $$(".link-more[data-service]").forEach((a) =>
     status.classList.add("ok");
     status.textContent = "Thanks! We've opened WhatsApp with your details — just hit send.";
   });
+})();
+
+/* ---------- Enquiry pop-up: opens 2 seconds after the website loads ----------
+   Submit opens WhatsApp (CONFIG.whatsappNumber) with the details filled in; the visitor taps Send.
+   A copy is emailed to CONFIG.formEmail so the lead is kept even if they never tap Send.
+   Shown once per visit, and not again for 30 days after someone submits it. */
+(() => {
+  const DELAY = 2000, QUIET_DAYS = 30;
+  if (/^\/(privacy|terms|404)(\.html)?\/?$/.test(location.pathname) || $(".notfound__visual")) return;
+  if (typeof HTMLDialogElement !== "function") return;
+  try {
+    if (sessionStorage.getItem("fx-popup") === "1") return;
+    if (Date.now() - Number(localStorage.getItem("fx-popup-sent") || 0) < QUIET_DAYS * 864e5) return;
+  } catch (e) {}
+
+  const box = document.createElement("dialog");
+  box.className = "lead-pop";
+  box.setAttribute("aria-labelledby", "leadTitle");
+  box.innerHTML = `
+    <button class="lead-pop__close" type="button" aria-label="Close">✕</button>
+    <h2 id="leadTitle" tabindex="-1" autofocus>Grow your business with digital marketing</h2>
+    <p class="lead-pop__intro">Share your details and chat with our team on WhatsApp.</p>
+    <form class="lead-pop__form" novalidate>
+      <div class="field"><label for="leadName">Name *</label>
+        <input id="leadName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your full name" aria-describedby="leadNameErr" />
+        <small class="error" id="leadNameErr"></small></div>
+      <div class="field"><label for="leadPhone">WhatsApp number *</label>
+        <input id="leadPhone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210" aria-describedby="leadPhoneErr" />
+        <small class="error" id="leadPhoneErr"></small></div>
+      <div class="field"><label for="leadCompany">Business name</label>
+        <input id="leadCompany" name="company" type="text" autocomplete="organization" maxlength="100" placeholder="Your business" /></div>
+      <div class="field"><label for="leadService">What do you need? *</label>
+        <select id="leadService" name="service" aria-describedby="leadServiceErr">
+          <option value="">Choose a service…</option>
+          <option>Social Media Marketing</option>
+          <option>Meta Ads &amp; Performance Marketing</option>
+          <option>Google Ads &amp; SEO</option>
+          <option>Reels &amp; Video Marketing</option>
+          <option>Graphic Design &amp; Social Media Creatives</option>
+          <option>Website Development</option>
+          <option>Branding &amp; Brand Identity</option>
+          <option>Not sure yet – need guidance</option>
+        </select>
+        <small class="error" id="leadServiceErr"></small></div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit" class="btn btn--wa btn--block">Continue on WhatsApp</button>
+      <p class="lead-pop__note">WhatsApp opens with your details filled in. Just tap Send. We also get a copy by email. <a href="/privacy.html">Privacy policy</a></p>
+    </form>
+    <div class="lead-pop__done" role="status" hidden></div>`;
+  document.body.appendChild(box);
+
+  const form = $("form", box), done = $(".lead-pop__done", box);
+  const rules = {
+    name: (v) => (v.length >= 2 ? "" : "Please enter your name."),
+    phone: (v) => (/^\+?[\d\s\-()]+$/.test(v) && v.replace(/\D/g, "").length >= 10 ? "" : "Please enter a valid WhatsApp number."),
+    service: (v) => (v ? "" : "Please select a service."),
+  };
+  const check = (name) => {
+    const el = form.elements[name], msg = rules[name](el.value.trim());
+    const field = el.closest(".field");
+    field.classList.toggle("invalid", !!msg);
+    $(".error", field).textContent = msg;
+    el.setAttribute("aria-invalid", String(!!msg));
+    return !msg;
+  };
+  Object.keys(rules).forEach((n) =>
+    form.elements[n].addEventListener("input", () => {
+      if (form.elements[n].closest(".field").classList.contains("invalid")) check(n);
+    }));
+
+  const open = () => {
+    // wait while the loading screen, another viewer or the visitor's own typing is in the way
+    const pre = document.getElementById("preloader");
+    const busy = (pre && !pre.classList.contains("is-done")) || $(".lightbox:not([hidden])") ||
+      /^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "");
+    if (busy) return setTimeout(open, 1000);
+    try { sessionStorage.setItem("fx-popup", "1"); } catch (e) {}
+    box.showModal();
+    document.documentElement.classList.add("lead-open");
+    track("lead_popup_open");
+  };
+  $(".lead-pop__close", box).addEventListener("click", () => box.close());
+  // close on a press outside the box (mousedown, so selecting text and releasing outside doesn't close it)
+  box.addEventListener("mousedown", (e) => {
+    if (e.target !== box) return;
+    const r = box.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close();
+  });
+  box.addEventListener("close", () => document.documentElement.classList.remove("lead-open"));
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (form.elements.website.value) return; // honeypot
+    const bad = Object.keys(rules).filter((n) => !check(n));
+    if (bad.length) { form.elements[bad[0]].focus(); return; }
+
+    const v = (n) => form.elements[n].value.trim();
+    const data = { name: v("name"), phone: v("phone"), company: v("company") || "-", service: v("service") };
+    const url = waLink(
+      `Hi FYNEX Media! I'm interested in digital marketing.\n\n` +
+      `Name: ${data.name}\nWhatsApp: ${data.phone}\nBusiness: ${data.company}\nService: ${data.service}`);
+    track("generate_lead", { service: data.service, form: "popup" });
+    try { localStorage.setItem("fx-popup-sent", String(Date.now())); } catch (err) {}
+
+    // Email copy, in the background; WhatsApp opens whether or not this works
+    if (CONFIG.formEndpoint) {
+      fetch(CONFIG.formEndpoint, {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          Name: data.name, Phone: data.phone, Company: data.company, Service: data.service, Page: location.href,
+          _subject: `New pop-up enquiry: ${data.name} – ${data.service} (FYNEX Media website)`,
+          _template: "table", _captcha: "false",
+        }),
+      }).catch((err) => console.warn("Pop-up email copy:", err && err.message));
+    }
+
+    const link = document.createElement("a");
+    link.href = url; link.target = "_blank"; link.rel = "noopener";
+    link.className = "btn btn--wa btn--block";
+    link.textContent = "Open WhatsApp";
+    const p = document.createElement("p");
+    p.textContent = "Almost done! Tap Send in WhatsApp to reach our team. If WhatsApp didn't open, use this button:";
+    done.replaceChildren(p, link);
+    form.hidden = true; done.hidden = false;
+    $(".lead-pop__intro", box).hidden = true;
+    $("#leadTitle", box).textContent = `Thank you, ${data.name}!`;
+
+    const w = window.open(url, "_blank"); // must run inside the click, or browsers block it
+    if (w) w.opener = null;
+  });
+
+  setTimeout(open, DELAY);
 })();
 
 /* ---------- Performance: pause looping animations while they are off-screen ----------
