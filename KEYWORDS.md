@@ -68,3 +68,4 @@ uses the matching group keyword naturally once, and links to the matching page
 | Pricing (digital marketing packages in Hyderabad) | blog/digital-marketing-packages-hyderabad.html |
 | Ads (Meta ads agency Hyderabad) | blog/meta-ads-business-hyderabad.html |
 | Local SEO (SEO services in Hyderabad) | blog/seo-small-business-hyderabad.html |
+| Social media (Instagram marketing agency Hyderabad) | blog/instagram-marketing-business-hyderabad.html |
