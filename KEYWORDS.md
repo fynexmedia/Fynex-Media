@@ -70,3 +70,4 @@ uses the matching group keyword naturally once, and links to the matching page
 | Local SEO (SEO services in Hyderabad) | blog/seo-small-business-hyderabad.html |
 | Social media (Instagram marketing agency Hyderabad) | blog/instagram-marketing-business-hyderabad.html |
 | Ads (Meta Ads vs Google Ads comparison) | blog/meta-ads-vs-google-ads.html |
+| Schools (digital marketing for schools in Hyderabad, admission marketing ideas) | blog/school-admission-marketing-ideas-hyderabad.html |
