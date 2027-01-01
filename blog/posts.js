@@ -2,6 +2,17 @@
    `python3 tools/blog.py add post.json`, don't edit by hand. Newest first. */
 window.BLOG_POSTS = [
   {
+    "slug": "google-reviews-business-hyderabad",
+    "title": "How to Get More Google Reviews in Hyderabad (The Right Way)",
+    "excerpt": "A simple, policy-safe system to collect genuine Google reviews for your Hyderabad business, with WhatsApp scripts, reply tips and the shortcuts to avoid.",
+    "category": "Local SEO",
+    "date": "2027-01-01",
+    "readTime": "6 min",
+    "cover": "warm",
+    "emoji": "⭐",
+    "image": "assets/blog/google-reviews-business-hyderabad.jpg"
+  },
+  {
     "slug": "school-admission-marketing-ideas-hyderabad",
     "title": "School Admission Marketing Ideas for Hyderabad Schools",
     "excerpt": "Parents build their school shortlist in January. Here are five practical, low-cost ideas to get your Hyderabad school on it for 2027-28.",
