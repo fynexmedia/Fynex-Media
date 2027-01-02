@@ -72,3 +72,4 @@ uses the matching group keyword naturally once, and links to the matching page
 | Ads (Meta Ads vs Google Ads comparison) | blog/meta-ads-vs-google-ads.html |
 | Schools (digital marketing for schools in Hyderabad, admission marketing ideas) | blog/school-admission-marketing-ideas-hyderabad.html |
 | Local SEO (Google Business Profile optimization Hyderabad, Google reviews) | blog/google-reviews-business-hyderabad.html |
+| Real estate (real estate digital marketing Hyderabad) | blog/real-estate-digital-marketing-hyderabad.html |

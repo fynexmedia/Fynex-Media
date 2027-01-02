@@ -2,6 +2,17 @@
    `python3 tools/blog.py add post.json`, don't edit by hand. Newest first. */
 window.BLOG_POSTS = [
   {
+    "slug": "real-estate-digital-marketing-hyderabad",
+    "title": "Real Estate Digital Marketing in Hyderabad: A Builder's Guide",
+    "excerpt": "How Hyderabad builders and developers can use ads, reels, project websites and fast follow-up to turn online interest into genuine site visits, while keeping every ad RERA-compliant.",
+    "category": "Strategy",
+    "date": "2027-01-02",
+    "readTime": "5 min",
+    "cover": "blue",
+    "emoji": "🏗️",
+    "image": "assets/blog/real-estate-digital-marketing-hyderabad.jpg"
+  },
+  {
     "slug": "google-reviews-business-hyderabad",
     "title": "How to Get More Google Reviews in Hyderabad (The Right Way)",
     "excerpt": "A simple, policy-safe system to collect genuine Google reviews for your Hyderabad business, with WhatsApp scripts, reply tips and the shortcuts to avoid.",
